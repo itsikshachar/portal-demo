@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דיווח תקלה — הדגמה (מורן)</title>
+<style>
+  :root{--blue:#004090;--green:#6FA23F;--orange:#F0A61E;--lblue:#AFD0F0;--cream:#FBF8F2;--ink:#1a2233;--mut:#66708a;--bad:#B3261E;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:Assistant,"Segoe UI",Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#eaf2fb 0%,var(--cream) 55%);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow-x:hidden}
+  .stage{width:100%;max-width:980px;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .titlebar{text-align:center}.titlebar h1{color:var(--blue);font-size:clamp(19px,3.6vw,28px)}.titlebar p{color:var(--mut);font-size:14px;margin-top:2px}
+  .scene-cap{min-height:52px;max-width:680px;text-align:center;transition:opacity .4s}
+  .scene-cap .step{display:inline-block;background:var(--orange);color:#4a3200;border-radius:20px;padding:2px 12px;font-size:12px;font-weight:800;margin-bottom:6px}
+  .scene-cap h2{color:var(--blue);font-size:clamp(16px,3vw,21px);line-height:1.25}.scene-cap span{color:var(--mut);font-size:13.5px}
+  .phones{display:flex;gap:20px;align-items:flex-start;justify-content:center;min-height:610px;flex-wrap:wrap}
+  .pcol{display:flex;flex-direction:column;align-items:center;gap:9px}
+  .plabel{font-size:12px;padding:5px 13px;border-radius:16px;text-align:center;line-height:1.25;max-width:250px}
+  .plabel b{font-weight:800}.plabel .act{display:block;font-weight:600;font-size:10px;opacity:.92;margin-top:2px}
+  .plabel.teacher{background:#e7f0fb;color:var(--blue)}.plabel.moran{background:#fdeaea;color:#a12b23}.plabel.care{background:#eaf5e0;color:#3f6b1e}.plabel.sec{background:#eef1f6;color:var(--mut)}.plabel.neutral{background:#eef1f6;color:var(--mut)}
+  .phone{background:#0e1420;border-radius:36px;padding:10px;position:relative;box-shadow:0 20px 46px rgba(0,64,144,.24),inset 0 0 0 2px #2a3550;flex:none}
+  .phone.solo{width:288px;height:566px;border-radius:42px;padding:12px}.phone.tri{width:212px;height:430px}
+  .screen{width:100%;height:100%;background:var(--cream);border-radius:28px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .phone.solo .screen{border-radius:32px}
+  .flash{position:absolute;inset:0;border-radius:28px;pointer-events:none}.flash.go{animation:ring 1s ease-out}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(161,43,35,.5)}100%{box-shadow:0 0 0 20px rgba(161,43,35,0)}}
+  .bar{background:#fff;border-bottom:1px solid #e7ecf5;padding:10px 12px;display:flex;align-items:center;gap:8px}
+  .bar .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--blue),var(--lblue));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:10px}
+  .bar b{font-size:12px;color:var(--blue)}.bar small{display:block;color:var(--mut);font-size:9.5px}
+  .body{padding:12px;flex:1;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+  .grp{font-size:10.5px;font-weight:800;color:var(--blue);margin-top:2px}
+  .field{background:#fff;border-radius:9px;padding:7px 9px;font-size:11px}.field label{display:block;color:var(--mut);font-size:9px;margin-bottom:2px}.field .val{font-weight:700;min-height:13px}
+  .btn{width:100%;background:var(--blue);color:#fff;border:0;border-radius:20px;padding:10px;font-weight:800;font-size:13px}.btn.green{background:var(--green)}.btn.sm{padding:7px;font-size:11.5px;width:auto;display:inline-block}
+  .sub{font-size:11px;color:var(--mut)}.big{font-size:52px;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(0);opacity:0}}
+  .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:10px;text-align:center}
+  .card2{background:#fff;border-radius:11px;padding:9px 10px;font-size:11px;box-shadow:0 2px 7px rgba(0,64,144,.08)}
+  .bld{width:16px;height:16px;border-radius:4px;display:inline-block;vertical-align:-3px;margin-inline-end:5px}
+  .file-box{background:#eef4fb;border:1.5px dashed var(--blue);border-radius:9px;padding:10px;text-align:center;font-size:11px;color:var(--blue);font-weight:700}.file-box.ok{background:#e6f4ea;border-color:var(--green);color:#1e7d3f}
+  .pill{display:inline-block;background:#fff4d6;color:#8a6100;border-radius:12px;padding:1px 8px;font-size:9.5px;font-weight:800}.pill.ok{background:#e6f4ea;color:#1e7d3f}.pill.red{background:#fdecea;color:#b3261e}
+  .wa-top{background:#075E54;color:#fff;padding:9px 11px;font-size:11px;font-weight:700}
+  .wa-body{flex:1;background:#e5ddd5;padding:10px;display:flex;flex-direction:column;gap:6px;justify-content:flex-end}
+  .bub{max-width:90%;background:#fff;border-radius:9px;padding:7px 9px;font-size:10.5px;box-shadow:0 1px 1px rgba(0,0,0,.1);align-self:flex-start;animation:slidein .5s}
+  .bub time{display:block;text-align:left;color:#8aa;font-size:8.5px;margin-top:2px}@keyframes slidein{from{opacity:0;transform:translateY(8px)}}
+  .kpi{display:flex;gap:6px}.kpi div{flex:1;background:#fff;border-radius:10px;padding:8px 4px;text-align:center;box-shadow:0 2px 7px rgba(0,64,144,.07)}
+  .kpi b{display:block;font-size:16px;color:var(--blue)}.kpi span{font-size:9px;color:var(--mut)}
+  .progress{width:100%;max-width:600px;height:6px;background:#e3e9f2;border-radius:6px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--bad));border-radius:6px;transition:width .3s linear}
+  .controls{display:flex;align-items:center;gap:12px;background:#fff;border-radius:30px;padding:7px 14px;box-shadow:0 4px 16px rgba(0,64,144,.12)}
+  .controls button{border:0;background:none;font-size:19px;cursor:pointer;color:var(--blue)}.controls .play{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;font-size:17px}
+  .dots{display:flex;gap:5px;flex-wrap:wrap;max-width:320px;justify-content:center}.dots b{width:8px;height:8px;border-radius:50%;background:#cdd6e6;cursor:pointer}.dots b.on{background:var(--blue);transform:scale(1.3)}
+  .foot{color:var(--mut);font-size:12px;text-align:center}.foot b{color:var(--blue)}
+  @media(max-width:600px){.phone.tri{width:150px;height:305px}.phones{gap:7px}}
+  .bigcard{background:#fff;border-radius:24px;padding:26px 30px;max-width:540px;box-shadow:0 12px 44px rgba(0,64,144,.16);text-align:right}
+  .bigcard h2{color:var(--blue);font-size:22px;margin-bottom:6px;text-align:center}
+  .bigcard .lead{color:var(--mut);font-size:14px;text-align:center;margin-bottom:15px}
+  .bigcard .pt{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+  .bigcard .pt .ic{font-size:26px;flex:none;line-height:1.2}
+  .bigcard .pt b{color:var(--blue);font-size:16px}
+  .bigcard .pt span{color:var(--mut);font-size:13px;display:block;margin-top:3px;line-height:1.5}
+  .bigcard .two{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+  .bigcard .half{flex:1;min-width:210px;background:#f7faff;border:1px solid #e6eefa;border-radius:16px;padding:16px}
+  .bigcard .half h4{color:var(--blue);font-size:16px;margin-bottom:8px;text-align:center}
+  .bigcard .step-i{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink);margin:6px 0}
+  .bigcard .step-i .b{width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+</style></head>
+<body>
+<audio id="song" loop preload="auto"><source src="portal-music.mp3" type="audio/mpeg"></audio>
+<div class="stage">
+  <div class="titlebar"><h1>🔧 דיווח תקלה — התהליך המלא</h1><p>הדגמה למורן ביטון · מנהלת התפעול · שער הנגב</p></div>
+  <div class="scene-cap" id="cap"></div>
+  <div class="phones" id="phones"></div>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="controls"><button onclick="prev()">⏮</button><button class="play" id="playBtn" onclick="toggle()">⏸</button><button onclick="next()">⏭</button><button id="muteBtn" onclick="toggleMute()">🔊</button><div class="dots" id="dots"></div></div>
+  <div class="foot">לחיצה על המסך = הצעד הבא · <b id="cnt"></b></div>
+</div>
+<script>
+  function phone(inner,cls){ return '<div class="phone '+(cls||'solo')+'"><div class="screen">'+inner+'<div class="flash"></div></div></div>'; }
+  function lbl(name,act){ return '<b>'+name+'</b><span class="act">▸ '+act+'</span>'; }
+  function col(label,cls,inner){ return '<div class="pcol"><div class="plabel '+cls+'">'+label+'</div>'+inner+'</div>'; }
+  function topbar(t,s){ return '<div class="bar"><div class="logo">שער</div><div><b>'+t+'</b><small>'+s+'</small></div></div>'; }
+  function setVal(id,v){ var el=document.getElementById(id); if(el){ el.textContent=v; el.style.animation='slidein .3s'; } }
+  function ring(on){ document.querySelectorAll('.flash').forEach(function(x){ on?x.classList.add('go'):x.classList.remove('go'); }); }
+
+  var ST='דנה — מורה 📱 (מדווחת)', MO='מורן ביטון — מנהלת התפעול', CA='רפי חממה — אב בית', SE='מרגית — מזכירה';
+  function bigcard(inner){ return '<div class="bigcard">'+inner+'</div>'; }
+  var scenes = [
+    { cap:['למה בכלל פורטל? — ההיגיון','טופס אחד לכל בקשה, נכנסים פעם אחת, והמערכת מנתבת לאישור לבד. עוקבים בשקיפות ומקבלים כל עדכון בוואטסאפ.'],
+      html:function(){ return bigcard('<h2>🏫 פורטל בית החינוך — הרעיון</h2><div class="lead">כל הבקשות במקום אחד — בלי מיילים ובלי טפסי נייר</div>'+
+        '<div class="pt"><span class="ic">🔐</span><div><b>נכנסים פעם אחת</b><span>מזדהים עם ת"ז (או סיסמה / בחירת שם).</span></div></div>'+
+        '<div class="pt"><span class="ic">📝</span><div><b>ממלאים טופס — וזהו</b><span>המערכת יודעת לבד למי לשלוח לאישור.</span></div></div>'+
+        '<div class="pt"><span class="ic">👀</span><div><b>שקיפות מלאה</b><span>רואים איפה הבקשה עומדת ומי מעכב.</span></div></div>'+
+        '<div class="pt"><span class="ic">💬</span><div><b>עדכונים בוואטסאפ</b><span>אישור, דחייה או סיום — ישר לטלפון.</span></div></div>'+
+        '<div style="background:#fff7e6;border:1px solid #f2d999;border-radius:14px;padding:13px 15px;margin-top:15px;font-size:14px;color:#6b4e00;text-align:center;line-height:1.55">⚖️ <b>האיזון שחיפשנו:</b> מצד אחד הצורך ב<b>ארגון, בקרה והתייעלות</b> — ומצד שני הרצון <b>להקל בבירוקרטיה</b> ולא להכביד. הפורטל הוא הגשר: הסדר עובד ברקע, וכמעט לא מרגישים אותו.</div>'); }, t:10000 },
+    { cap:['דיווח תקלה — ניתוב אוטומטי, ריכוז אצל מורן','מורה מדווח/ת → אב-הבית מקבל לפעולה, המזכירה לעדכון, ומורן רואה הכל ומנהלת מהלוח שלה.'],
+      html:function(){ return col(lbl('פורטל בית החינוך','נושא: טופס דיווח תקלה'),'neutral',
+        phone('<div class="center"><div style="font-size:48px">🔧</div><div style="font-size:20px;font-weight:800;color:var(--blue)">דיווח תקלה — בינוי/תשתית/ניקיון/גינון</div>'+
+        '<div class="sub" style="max-width:230px">בחירת מבנה ותיאור + צילום → ניתוב אוטומטי לאב-הבית → ריכוז וניהול אצל מורן.</div></div>')); }, t:5800 },
+
+    { cap:['שלב 1 · המורה מדווח/ת על תקלה','בוחר/ת סוג (בינוי/ניקיון/גינון), מבנה צבעוני, תיאור — ומצרף/ת צילום ישר מהנייד.'],
+      html:function(){ return col(lbl(ST,'מדווחת על תקלה + צילום'),'teacher',
+        phone(topbar('דיווח תקלה','טופס · צד המורה')+'<div class="body">'+
+        '<div class="field"><label>סוג התקלה</label><div class="val" id="t0"></div></div>'+
+        '<div class="field"><label>מיקום</label><div class="val" id="t1"></div></div>'+
+        '<div class="field"><label>מהי התקלה?</label><div class="val" id="t2"></div></div>'+
+        '<div class="file-box" id="fb">📷 צילום התקלה</div>'+
+        '<button class="btn green" style="margin-top:4px">שליחה</button></div>')); }, t:6600,
+      anim:function(){ ['בינוי / תשתית','בניין צהוב (חט"ב)','ברז דולף בכיתה 7'].forEach(function(v,k){ setTimeout(function(){ setVal('t'+k,v); },500+k*900); });
+        setTimeout(function(){ var b=document.getElementById('fb'); if(b){b.classList.add('ok'); b.textContent='✓ צורף צילום';} },3200); } },
+
+    { cap:['שלב 2 · ניתוב אוטומטי — שלושה מקבלים בו-זמנית','אף אחד לא מנתב ידנית: אב-הבית לפעולה · המזכירה לעדכון · מורן לריכוז — כל אחד במסך שלו.'],
+      html:function(){ return '<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">'+
+        col(lbl(CA,'לפעולה'),'care', phone('<div class="wa-top">💬 פורטל</div><div class="wa-body"><div class="bub">🛠️ רפי, דווחה תקלת בינוי לטיפולך:<br>📍 בניין צהוב · כיתה 7<br>ברז דולף 📷<time>09:10</time></div></div>','tri'))+
+        col(lbl(SE,'לעדכון בלבד'),'sec', phone('<div class="wa-top">💬 פורטל</div><div class="wa-body"><div class="bub">🔔 עדכון (לא לפעולה): תקלת בינוי · בניין צהוב · כיתה 7. הטיפול אצל אב הבית.<time>09:10</time></div></div>','tri'))+
+        col(lbl(MO,'ריכוז — הכל אצלה'),'moran', phone('<div class="wa-top">💬 פורטל</div><div class="wa-body"><div class="bub">👀 לידיעה (תפעול): תקלה חדשה · בניין צהוב · כיתה 7. הועברה לרפי.<br>לוח מרוכז ›<time>09:10</time></div></div>','tri'))+
+        '</div>'; }, t:7200 },
+
+    { cap:['שלב 3 · הלוח של מורן — היא מנהלת הכל','במסך שלה כל התקלות: היא מעדכנת סטטוס (בטיפול / טופל / סגור) ומוסיפה הערה. רק היא מעדכנת.'],
+      html:function(){ return col(lbl(MO,'מנהלת מהלוח — מעדכנת סטטוס'),'moran',
+        phone(topbar('ריכוז תקלות','מורן ביטון')+'<div class="body"><div class="grp">🔧 תקלות פתוחות</div>'+
+        '<div class="card2" style="border-inline-start:4px solid var(--bad)">🔧 <b>ברז דולף · בניין צהוב · כיתה 7</b><br><span style="color:var(--mut)">דנה · רפי · 09:10</span><br><span style="margin-top:3px;display:inline-block"><a href="javascript:void(0)" style="color:var(--orange);font-weight:800">בטיפול</a> · <a href="javascript:void(0)" style="color:var(--green);font-weight:800">טופל</a> · <a href="javascript:void(0)">סגור</a></span></div>'+
+        '<div class="card2">🧹 ניקיון · מגרשים · <span class="pill">בטיפול</span></div>'+
+        '<div class="card2">🌿 גינון · חצרות · <span class="pill ok">טופל</span></div>'+
+        '</div>')); }, t:7000,
+      anim:function(){ setTimeout(function(){ ring(1); },1800); setTimeout(function(){ ring(0); },2800); } },
+
+    { cap:['שלב 4 · דו"ח התקלות של מורן — מעקב','תמונת מצב: כמה פתוחות, כמה טופלו, זמן טיפול ממוצע, ופילוח לפי מבנה.'],
+      html:function(){ return col(lbl(MO,'רואה דו"ח מעקב'),'moran',
+        phone(topbar('דו"ח תקלות','מורן ביטון')+'<div class="body"><div class="grp">📊 תמונת מצב</div>'+
+        '<div class="kpi"><div><b>5</b><span>פתוחות</span></div><div><b>38</b><span>טופלו</span></div><div><b>7ש\'</b><span>זמן ממוצע</span></div></div>'+
+        '<div class="grp" style="margin-top:6px">לפי מבנה</div>'+
+        [['בניין צהוב (חט"ב)','3 פתוחות','var(--bad)'],['חט"ע (כחול/אדום)','1 פתוחה','var(--orange)'],['אזורים ציבוריים','1 פתוחה','var(--orange)']].map(function(r){
+          return '<div style="display:flex;justify-content:space-between;padding:7px 6px;border-bottom:1px solid #eef;font-size:11px"><span style="font-weight:700">'+r[0]+'</span><span style="color:'+r[2]+';font-weight:800">'+r[1]+'</span></div>'; }).join('')+
+        '</div>')); }, t:6800 },
+
+    { cap:['וזה תהליך התקלות 🔧','המורה מדווח/ת · ניתוב אוטומטי לאב-הבית + עדכון למזכירה · מורן מרכזת, מעדכנת סטטוס, ורואה דו"ח מלא.'],
+      html:function(){ return col(lbl('פורטל בית החינוך','סיכום · דיווח תקלה'),'neutral',
+        phone('<div class="center"><div style="font-size:44px">🔧✅</div><div style="font-size:19px;font-weight:800;color:var(--blue)">דיווח תקלה — מקצה לקצה</div>'+
+        '<div class="sub" style="max-width:230px">דיווח + צילום · ניתוב אוטומטי · ריכוז אצל מורן · עדכון סטטוס · דו"ח מעקב.</div></div>')); }, t:5800 },
+    { cap:['שומרים את הפורטל כמו אפליקציה','אפשר להצמיד את הפורטל למסך הבית בטלפון ולשולחן העבודה במחשב — כניסה בלחיצה אחת.'],
+      html:function(){ return bigcard('<h2>📌 שומרים את הפורטל בהישג יד</h2><div class="lead">כמו אפליקציה — בלי להוריד כלום מחנות</div>'+
+        '<div class="two">'+
+        '<div class="half"><h4>📱 בטלפון</h4>'+
+        '<div class="step-i"><span class="b">1</span> פותחים את הפורטל בדפדפן</div>'+
+        '<div class="step-i"><span class="b">2</span> תפריט הדפדפן ⋮ / כפתור השיתוף</div>'+
+        '<div class="step-i"><span class="b">3</span> "הוספה למסך הבית"</div>'+
+        '<div class="step-i"><span class="b">✓</span> אייקון הפורטל 🏫 על המסך</div></div>'+
+        '<div class="half"><h4>💻 במחשב</h4>'+
+        '<div class="step-i"><span class="b">1</span> פותחים ב-Edge / Chrome</div>'+
+        '<div class="step-i"><span class="b">2</span> אייקון התקנה ⊕ בסרגל הכתובת</div>'+
+        '<div class="step-i"><span class="b">3</span> "התקנה"</div>'+
+        '<div class="step-i"><span class="b">✓</span> קיצור 🖥️ על שולחן העבודה</div></div>'+
+        '</div>'); }, t:9000 },
+  ];
+
+  var P=document.getElementById('phones'), i=0, playing=true, timer=null, barTimer=null, t0=0, dots=document.getElementById('dots');
+  scenes.forEach(function(_,k){ var b=document.createElement('b'); b.onclick=function(){go(k);}; dots.appendChild(b); });
+  function render(){ P.innerHTML=scenes[i].html();
+    document.getElementById('cap').innerHTML='<span class="step">שלב '+(i+1)+' מתוך '+scenes.length+'</span><h2>'+scenes[i].cap[0]+'</h2><span>'+scenes[i].cap[1]+'</span>';
+    Array.prototype.forEach.call(dots.children,function(b,k){ b.className=k===i?'on':''; });
+    document.getElementById('cnt').textContent='שלב '+(i+1)+'/'+scenes.length;
+    if(scenes[i].anim) try{ scenes[i].anim(); }catch(e){}
+    startBar(scenes[i].t); }
+  function startBar(dur){ clearInterval(barTimer); clearTimeout(timer); t0=Date.now(); var bar=document.getElementById('bar');
+    barTimer=setInterval(function(){ var p=Math.min(1,(Date.now()-t0)/dur); bar.style.width=(p*100)+'%'; if(p>=1) clearInterval(barTimer); },40);
+    if(playing) timer=setTimeout(next,dur); }
+  function go(k){ i=(k+scenes.length)%scenes.length; render(); }
+  function next(){ go(i+1); } function prev(){ go(i-1); }
+  function toggle(){ ensureAudio(); playing=!playing; document.getElementById('playBtn').textContent=playing?'⏸':'▶';
+    if(playing){ var left=Math.max(800,scenes[i].t-(Date.now()-t0)); clearTimeout(timer); timer=setTimeout(next,left); } else clearTimeout(timer); }
+  document.getElementById('phones').addEventListener('click',function(){ ensureAudio(); next(); });
+  var started=false, usingSong=false, actx=null, master=null, musicOn=true, chordTimer=null, bellTimer=null, padFilter=null, ci=0;
+  var PADS=[[196.00,261.63,329.63],[220.00,261.63,329.63],[174.61,261.63,349.23],[196.00,293.66,392.00]], BELLS=[523.25,587.33,659.25,783.99,880.00];
+  function ensureAudio(){ if(started) return; started=true; var song=document.getElementById('song');
+    try{ var p=song.play(); if(p&&p.then){ p.then(function(){ usingSong=true; }).catch(function(){ startAmbient(); }); } else setTimeout(function(){ song.paused?startAmbient():(usingSong=true); },300); } catch(e){ startAmbient(); }
+    song.addEventListener('error',function(){ if(!usingSong) startAmbient(); }); }
+  function startAmbient(){ if(actx) return; try{ actx=new(window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
+    master=actx.createGain(); master.gain.value=0; master.connect(actx.destination); master.gain.linearRampToValueAtTime(musicOn?0.10:0, actx.currentTime+3);
+    padFilter=actx.createBiquadFilter(); padFilter.type='lowpass'; padFilter.frequency.value=1150; padFilter.Q.value=0.5; padFilter.connect(master);
+    playChord(); chordTimer=setInterval(playChord,4700); bellTimer=setInterval(playBell,1200); }
+  function playChord(){ if(!actx) return; var f=PADS[ci%PADS.length]; ci++; f.forEach(function(fr){ var o=actx.createOscillator(), g=actx.createGain(); o.type='sine'; o.frequency.value=fr; o.connect(g); g.connect(padFilter);
+    var t=actx.currentTime; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.15,t+1.7); g.gain.linearRampToValueAtTime(0.0001,t+4.9); o.start(t); o.stop(t+5.1); }); }
+  function playBell(){ if(!actx||!musicOn) return; if(Math.random()<0.45) return; var fr=BELLS[Math.floor(Math.random()*BELLS.length)];
+    var o=actx.createOscillator(), g=actx.createGain(); o.type='triangle'; o.frequency.value=fr; o.connect(g); g.connect(master);
+    var t=actx.currentTime; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.045,t+0.02); g.gain.exponentialRampToValueAtTime(0.0004,t+1.5); o.start(t); o.stop(t+1.6); }
+  function toggleMute(){ musicOn=!musicOn; document.getElementById('muteBtn').textContent=musicOn?'🔊':'🔇'; var song=document.getElementById('song'); if(usingSong&&song) song.muted=!musicOn;
+    if(master) master.gain.linearRampToValueAtTime(musicOn?0.10:0, actx.currentTime+0.4); if(musicOn&&!usingSong) startAmbient(); }
+  render();
+</script>
+</body></html>

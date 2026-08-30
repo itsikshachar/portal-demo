@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>טופס טיול — הדגמה מלאה (כל התחנות)</title>
+<style>
+  :root{--blue:#004090;--green:#6FA23F;--orange:#F0A61E;--lblue:#AFD0F0;--cream:#FBF8F2;--ink:#1a2233;--mut:#66708a;--bad:#B3261E;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:Assistant,"Segoe UI",Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#eaf2fb 0%,var(--cream) 55%);
+    color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow-x:hidden}
+  .stage{width:100%;max-width:980px;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .titlebar{text-align:center}.titlebar h1{color:var(--blue);font-size:clamp(19px,3.6vw,28px)}.titlebar p{color:var(--mut);font-size:14px;margin-top:2px}
+  .track-strip{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:640px}
+  .track-strip .s{font-size:10.5px;padding:2px 8px;border-radius:12px;background:#eef1f6;color:var(--mut);font-weight:700}
+  .track-strip .s.done{background:#e6f4ea;color:#1e7d3f}.track-strip .s.cur{background:#fff4d6;color:#8a6100;outline:2px solid var(--orange)}
+  .scene-cap{min-height:52px;max-width:680px;text-align:center;transition:opacity .4s}
+  .scene-cap .step{display:inline-block;background:var(--orange);color:#4a3200;border-radius:20px;padding:2px 12px;font-size:12px;font-weight:800;margin-bottom:6px}
+  .scene-cap h2{color:var(--blue);font-size:clamp(16px,3vw,21px);line-height:1.25}.scene-cap span{color:var(--mut);font-size:13.5px}
+  .phones{display:flex;gap:22px;align-items:flex-start;justify-content:center;min-height:610px}
+  .pcol{display:flex;flex-direction:column;align-items:center;gap:9px}
+  .plabel{font-size:12.5px;padding:5px 14px;border-radius:16px;text-align:center;line-height:1.25;max-width:300px}
+  .plabel b{font-weight:800}.plabel .act{display:block;font-weight:600;font-size:10.5px;opacity:.92;margin-top:2px}
+  .plabel.teacher{background:#e7f0fb;color:var(--blue)}.plabel.appr{background:#eaf5e0;color:#3f6b1e}
+  .plabel.jacky{background:#fbeee0;color:#8a4b12}.plabel.boss{background:#e9e4fb;color:#4b3f8a}.plabel.neutral{background:#eef1f6;color:var(--mut)}
+  .phone{background:#0e1420;border-radius:42px;padding:12px;position:relative;box-shadow:0 20px 46px rgba(0,64,144,.24),inset 0 0 0 2px #2a3550;flex:none;width:288px;height:566px}
+  .screen{width:100%;height:100%;background:var(--cream);border-radius:32px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .flash{position:absolute;inset:0;border-radius:32px;pointer-events:none}.flash.go{animation:ring 1s ease-out}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(240,166,30,.6)}100%{box-shadow:0 0 0 22px rgba(240,166,30,0)}}
+  .bar{background:#fff;border-bottom:1px solid #e7ecf5;padding:11px 13px;display:flex;align-items:center;gap:9px}
+  .bar .logo{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--blue),var(--lblue));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:10px}
+  .bar b{font-size:12.5px;color:var(--blue)}.bar small{display:block;color:var(--mut);font-size:9.5px}
+  .body{padding:13px;flex:1;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+  .grp{font-size:11px;font-weight:800;color:var(--blue);margin-top:2px}
+  .field{background:#fff;border-radius:10px;padding:8px 10px;font-size:11.5px}.field label{display:block;color:var(--mut);font-size:9.5px;margin-bottom:2px}.field .val{font-weight:700;min-height:14px}
+  .btn{width:100%;background:var(--blue);color:#fff;border:0;border-radius:22px;padding:11px;font-weight:800;font-size:13.5px}.btn.green{background:var(--green)}.btn.orange{background:var(--orange);color:#4a3200}.btn.sm{padding:7px;font-size:12px}
+  .sub{font-size:11.5px;color:var(--mut)}.big{font-size:56px;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(0);opacity:0}}
+  .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:11px;text-align:center}
+  .queue{background:#fff;border-radius:12px;padding:10px 11px;font-size:11.5px;box-shadow:0 2px 7px rgba(0,64,144,.08);border-inline-start:4px solid var(--orange)}
+  .queue.new{animation:landin .7s cubic-bezier(.2,1.3,.4,1)}@keyframes landin{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+  .pill{display:inline-block;background:#fff4d6;color:#8a6100;border-radius:12px;padding:1px 8px;font-size:10px;font-weight:800}.pill.ok{background:#e6f4ea;color:#1e7d3f}
+  .chk{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:9px 11px;font-size:11.5px;font-weight:700}
+  .chk .box{width:19px;height:19px;border-radius:5px;border:2px solid var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}.chk .box.on{background:var(--green)}
+  .wa-top{background:#075E54;color:#fff;padding:11px 13px;font-size:12px;font-weight:700}
+  .wa-body{flex:1;background:#e5ddd5;padding:12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+  .bub{max-width:88%;background:#fff;border-radius:10px;padding:8px 10px;font-size:11.5px;box-shadow:0 1px 1px rgba(0,0,0,.1);align-self:flex-start;animation:slidein .5s}
+  .bub time{display:block;text-align:left;color:#8aa;font-size:9px;margin-top:2px}@keyframes slidein{from{opacity:0;transform:translateY(8px)}}
+  .progress{width:100%;max-width:600px;height:6px;background:#e3e9f2;border-radius:6px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:6px;transition:width .3s linear}
+  .controls{display:flex;align-items:center;gap:12px;background:#fff;border-radius:30px;padding:7px 14px;box-shadow:0 4px 16px rgba(0,64,144,.12)}
+  .controls button{border:0;background:none;font-size:19px;cursor:pointer;color:var(--blue)}.controls .play{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;font-size:17px}
+  .dots{display:flex;gap:5px;flex-wrap:wrap;max-width:320px;justify-content:center}.dots b{width:8px;height:8px;border-radius:50%;background:#cdd6e6;cursor:pointer}.dots b.on{background:var(--blue);transform:scale(1.3)}
+  .foot{color:var(--mut);font-size:12px;text-align:center}.foot b{color:var(--blue)}
+  .bigcard{background:#fff;border-radius:24px;padding:26px 30px;max-width:540px;box-shadow:0 12px 44px rgba(0,64,144,.16);text-align:right}
+  .bigcard h2{color:var(--blue);font-size:22px;margin-bottom:6px;text-align:center}
+  .bigcard .lead{color:var(--mut);font-size:14px;text-align:center;margin-bottom:15px}
+  .bigcard .pt{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+  .bigcard .pt .ic{font-size:26px;flex:none;line-height:1.2}
+  .bigcard .pt b{color:var(--blue);font-size:16px}
+  .bigcard .pt span{color:var(--mut);font-size:13px;display:block;margin-top:3px;line-height:1.5}
+  .bigcard .two{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+  .bigcard .half{flex:1;min-width:210px;background:#f7faff;border:1px solid #e6eefa;border-radius:16px;padding:16px}
+  .bigcard .half h4{color:var(--blue);font-size:16px;margin-bottom:8px;text-align:center}
+  .bigcard .step-i{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink);margin:6px 0}
+  .bigcard .step-i .b{width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+</style></head>
+<body>
+<audio id="song" loop preload="auto"><source src="portal-music.mp3" type="audio/mpeg"></audio>
+<div class="stage">
+  <div class="titlebar"><h1>🚌 טופס בקשה לטיול — כל התחנות</h1><p>הדגמה לג'קלין דואניס · רכזת טיולים · שער הנגב</p></div>
+  <div class="track-strip" id="strip"></div>
+  <div class="scene-cap" id="cap"></div>
+  <div class="phones" id="phones"></div>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="controls"><button onclick="prev()">⏮</button><button class="play" id="playBtn" onclick="toggle()">⏸</button><button onclick="next()">⏭</button><button id="muteBtn" onclick="toggleMute()">🔊</button><div class="dots" id="dots"></div></div>
+  <div class="foot">לחיצה על המסך = הצעד הבא · <b id="cnt"></b></div>
+</div>
+<script>
+  function phone(inner){ return '<div class="phone"><div class="screen">'+inner+'<div class="flash"></div></div></div>'; }
+  function lbl(name,act){ return '<b>'+name+'</b><span class="act">▸ '+act+'</span>'; }
+  function col(label,cls,inner){ return '<div class="pcol"><div class="plabel '+cls+'">'+label+'</div>'+inner+'</div>'; }
+  function topbar(t,s){ return '<div class="bar"><div class="logo">שער</div><div><b>'+t+'</b><small>'+s+'</small></div></div>'; }
+  function tripCard(){ return '<div class="queue">🚌 <b>בקשה לטיול · T-0031</b><br><span style="color:var(--mut)">דנה · מוזיאון ת"א · שכבת ט\' · 55 תלמידים · 12.11</span><br><span style="color:var(--mut)">מלווים: דנה, יוסי, מירב</span></div>'; }
+  function setVal(id,v){ var el=document.getElementById(id); if(el){ el.textContent=v; el.style.animation='slidein .3s'; } }
+  function ring(on){ document.querySelectorAll('.flash').forEach(function(x){ on?x.classList.add('go'):x.classList.remove('go'); }); }
+
+  // ----- the 7 stations -----
+  var STAGES=['מנהלת החטיבה','ביטחון','הסעות','מזכ. מערכת','תקציב','תיק טיול','מנהל'];
+  // generic station scene: shows THAT person's approval screen + their specific action, then approves
+  function station(idx, capH, capS, name, cls, action, extraHtml, prep, nextTxt, btnTxt, doneTxt){
+    return { stage:idx, cap:[capH,capS],
+      html:function(){ return col(lbl(name,action),cls,
+        phone(topbar('התור שלי לאישור', name)+'<div class="body"><div class="grp">📥 ממתין להכרעתך</div>'+tripCard()+(extraHtml||'')+
+          '<button class="btn green'+'" id="sBtn" style="margin-top:6px">'+(btnTxt||'✅ אישור והעברה הלאה')+'</button>'+
+          '<div id="sDone" style="opacity:0;text-align:center;margin-top:8px"><span class="pill ok">'+(doneTxt||('✓ אושר — עבר ל'+nextTxt))+'</span></div></div>')); },
+      t:6400,
+      anim:function(){ if(prep) try{prep();}catch(e){}
+        setTimeout(function(){ var b=document.getElementById('sBtn'); if(b)b.style.outline='3px solid var(--green)'; },1900);
+        setTimeout(function(){ ring(1); var d=document.getElementById('sDone'); if(d)d.style.opacity='1'; var b=document.getElementById('sBtn'); if(b)b.style.opacity='.4'; },3200);
+        setTimeout(function(){ ring(0); },4200); } };
+  }
+  function typeInto(id,text){ var el=document.getElementById(id); if(!el)return; el.textContent=''; var n=0;
+    (function s(){ if(!document.getElementById(id))return; el.textContent=text.slice(0,n); n++; if(n<=text.length) setTimeout(s,120); })(); }
+
+  var TN='דנה — מורה 📱 (הטלפון שלי)';
+  function bigcard(inner){ return '<div class="bigcard">'+inner+'</div>'; }
+  var scenes = [
+    { stage:-1, cap:['למה בכלל פורטל? — ההיגיון','טופס אחד לכל בקשה, נכנסים פעם אחת, והמערכת מנתבת לאישור לבד. עוקבים בשקיפות ומקבלים כל עדכון בוואטסאפ.'],
+      html:function(){ return bigcard('<h2>🏫 פורטל בית החינוך — הרעיון</h2><div class="lead">כל הבקשות במקום אחד — בלי מיילים ובלי טפסי נייר</div>'+
+        '<div class="pt"><span class="ic">🔐</span><div><b>נכנסים פעם אחת</b><span>מזדהים עם ת"ז (או סיסמה / בחירת שם).</span></div></div>'+
+        '<div class="pt"><span class="ic">📝</span><div><b>ממלאים טופס — וזהו</b><span>המערכת יודעת לבד למי לשלוח לאישור.</span></div></div>'+
+        '<div class="pt"><span class="ic">👀</span><div><b>שקיפות מלאה</b><span>רואים איפה הבקשה עומדת ומי מעכב.</span></div></div>'+
+        '<div class="pt"><span class="ic">💬</span><div><b>עדכונים בוואטסאפ</b><span>אישור, דחייה או סיום — ישר לטלפון.</span></div></div>'+
+        '<div style="background:#fff7e6;border:1px solid #f2d999;border-radius:14px;padding:13px 15px;margin-top:15px;font-size:14px;color:#6b4e00;text-align:center;line-height:1.55">⚖️ <b>האיזון שחיפשנו:</b> מצד אחד הצורך ב<b>ארגון, בקרה והתייעלות</b> — ומצד שני הרצון <b>להקל בבירוקרטיה</b> ולא להכביד. הפורטל הוא הגשר: הסדר עובד ברקע, וכמעט לא מרגישים אותו.</div>'); }, t:10000 },
+    { stage:-1, cap:['בקשה לטיול — 7 תחנות אישור','נראה את המסך של כל אחד בדרך: חגית · כרמית · מרגית · לינוי · עינב · ג\'קלין · איציק.'],
+      html:function(){ return col(lbl('פורטל בית החינוך','נושא: טופס טיול — כל התחנות'),'neutral',
+        phone('<div class="center"><div style="font-size:48px">🚌</div><div style="font-size:20px;font-weight:800;color:var(--blue)">בקשה לפעילות מחוץ לבית הספר</div>'+
+        '<div class="sub" style="max-width:230px">מורה ממלא/ת → הבקשה עוברת 7 תחנות, כל אחת עם המסך והפעולה שלה → יציאה לטיול.</div></div>')); }, t:5800 },
+
+    { stage:-1, cap:['שלב 1 · המורה ממלא/ת את הטופס','כולל בחירת כמה מורים מלווים ומלל חופשי. הטופס מנתב לבד לשרשרת.'],
+      html:function(){ return col(lbl(TN,'ממלאת את בקשת הטיול'),'teacher',
+        phone(topbar('בקשה לפעילות מחוץ לבית הספר','טופס · צד המורה')+'<div class="body">'+
+        ['יעד','שכבה','מס\' תלמידים','תאריך','מורים מלווים'].map(function(a,k){ return '<div class="field"><label>'+a+'</label><div class="val" id="ff'+k+'"></div></div>'; }).join('')+
+        '<button class="btn green" style="margin-top:5px">שליחה</button></div>')); }, t:6400,
+      anim:function(){ ['מוזיאון תל אביב','שכבת ט\'','55','12.11.2027','דנה, יוסי, מירב'].forEach(function(v,k){ setTimeout(function(){ setVal('ff'+k,v); },500+k*950); }); } },
+
+    station(0,'תחנה 1 · מנהלת החטיבה (חגית)','המסך של חגית: היא רואה את פרטי הטיול ומאשרת עקרונית.','חגית — מנהלת חט"ב','appr','מאשרת את הטיול','', null,'רכזת הביטחון'),
+    station(1,'תחנה 2 · רכזת ביטחון (כרמית)','המסך של כרמית: בדיקת היבטי בטיחות ואישור.','כרמית — רכזת ביטחון','appr','מאשרת מבחינת ביטחון','', null,'מזכירת החטיבה'),
+    station(2,'תחנה 3 · מזכירת החטיבה — הסעות (מרגית)','המסך של מרגית: היא מזמינה אוטובוס ומזינה את מספר ההזמנה.','מרגית — מזכירת החטיבה','appr','מזמינה הסעה + מזינה מס\' הזמנה',
+      '<div class="field"><label>מס\' הזמנת הסעה</label><div class="val" id="orderNo"></div></div>', function(){ setTimeout(function(){ typeInto('orderNo','H-4471'); },800); },'מזכירת המערכת'),
+    station(3,'תחנה 4 · מזכירת מערכת (לינוי)','המסך של לינוי: רישום כאירוע. אפשר גם "מאושר על תנאי ש...".','לינוי — מזכירת מערכת','appr','מאשרת ורושמת כאירוע',
+      '<button class="btn orange sm" style="margin-top:4px">☑️ מאושר על תנאי ש…</button>', null,'המנהלנית (תקציב)'),
+    station(4,'תחנה 5 · מנהלנית — תקציב (עינב)','המסך של עינב: היא מקשרת את הטיול למקור התקציבי (מס\' הזמנה מהמערכת).','עינב — מנהלנית תפעול','appr','מקשרת מקור תקציבי',
+      '<div class="field"><label>מס\' הזמנה תקציבית</label><div class="val" id="ordRef"></div></div>', function(){ setTimeout(function(){ typeInto('ordRef','R-0042'); },800); },'תיק הטיול (ג\'קלין)'),
+
+    { stage:5, cap:['תחנה 6 · תיק הטיול — ג\'קלין ⭐','המסך של ג\'קלין: היא מאשרת את תיק הטיול, ומסמנת שנפגשתם — שדה חובה לפני המנהל.'],
+      html:function(){ return col(lbl('ג\'קלין דואניס — רכזת טיולים','מאשרת תיק טיול + "נפגשנו"'),'jacky',
+        phone(topbar('אישור תיק טיול · T-0031','ג\'קלין דואניס')+'<div class="body"><div class="grp">📥 ממתין להכרעתך</div>'+tripCard()+
+        '<div class="chk" id="chkMet"><span class="box" id="chkBox">—</span> נפגשנו לאישור תיק הטיול</div>'+
+        '<div class="field"><label>הערה (רשות)</label><div class="val">תיק תקין, אושר.</div></div>'+
+        '<button class="btn green" id="sBtn" style="margin-top:5px">✅ אישור והעברה לאיציק</button>'+
+        '<div id="sDone" style="opacity:0;text-align:center;margin-top:7px"><span class="pill ok">✓ אושר — עבר לאישור המנהל</span></div></div>')); }, t:7000,
+      anim:function(){ setTimeout(function(){ var b=document.getElementById('chkBox'); if(b){b.classList.add('on'); b.textContent='✓';} },1500);
+        setTimeout(function(){ var b=document.getElementById('sBtn'); if(b)b.style.outline='3px solid var(--green)'; },2600);
+        setTimeout(function(){ ring(1); var d=document.getElementById('sDone'); if(d)d.style.opacity='1'; var b=document.getElementById('sBtn'); if(b)b.style.opacity='.4'; },3600);
+        setTimeout(function(){ ring(0); },4600); } },
+
+    station(6,'תחנה 7 · אישור סופי — המנהל (איציק)','המסך של איציק: אחרי כל התחנות — אישור סופי + הנחיות למורה.','איציק שחר — מנהל בית החינוך','boss','מאשר סופית','', null,'','✅ אישור סופי + הנחיות','✓ אושר — נשלח לדנה'),
+
+    { stage:7, cap:['המורה מקבל/ת את האישור הסופי בוואטסאפ','ברגע שאיציק אישר — קופץ למורה עדכון, כולל הערת המנהל.'],
+      html:function(){ return col(lbl(TN,'מקבלת את האישור הסופי'),'teacher',
+        phone('<div class="wa-top">💬 פורטל בית החינוך</div><div class="wa-body">'+
+        '<div class="bub">🚌 בקשת הטיול T-0031 עברה את כל 7 התחנות…<time>13:02</time></div>'+
+        '<div class="bub">🎉 <b>הטיול אושר במלואו!</b> 📝 איציק: יום מוצלח, שמרו על נהלי הבטיחות.<time>13:20</time></div></div>')); }, t:6000 },
+
+    { stage:5, cap:['הטבלה המסכמת של ג\'קלין','במסך של ג\'קלין — כל בקשות הטיולים שהגיעו אליה, עם סטטוס לכל אחת.'],
+      html:function(){ return col(lbl('ג\'קלין דואניס — רכזת טיולים','רואה סיכום כל הטיולים'),'jacky',
+        phone(topbar('הטפסים שלי · סיכום','ג\'קלין דואניס')+'<div class="body"><div class="grp">📊 בקשות טיול שהגיעו אליי</div>'+
+        [['ט\' · מוזיאון ת"א','אושר ✓','var(--green)'],['י\' · מצדה','ממתין לך','var(--orange)'],['ז\' · פארק','אושר ✓','var(--green)'],['ח\' · ים המלח','נדחה','var(--bad)'],['יא\' · ירושלים','אושר ✓','var(--green)']].map(function(r){
+          return '<div style="display:flex;justify-content:space-between;padding:8px 6px;border-bottom:1px solid #eef;font-size:11.5px"><span style="font-weight:700">'+r[0]+'</span><span style="color:'+r[2]+';font-weight:800">'+r[1]+'</span></div>'; }).join('')+
+        '</div>')); }, t:6600 },
+
+    { stage:-1, cap:['וזה התהליך המלא של הטיול 🚌','המורה שולח/ת ועוקב/ת · כל תחנה עם המסך והפעולה שלה · ג\'קלין מאשרת את תיק הטיול · והכל שקוף ובוואטסאפ.'],
+      html:function(){ return col(lbl('פורטל בית החינוך','סיכום · טופס טיול'),'neutral',
+        phone('<div class="center"><div style="font-size:44px">🚌✅</div><div style="font-size:19px;font-weight:800;color:var(--blue)">טופס הטיול — מקצה לקצה</div>'+
+        '<div class="sub" style="max-width:230px">7 תחנות אישור · כל אחת עם המסך שלה · אישור תיק טיול ע"י ג\'קלין · מעקב חי ועדכונים בוואטסאפ.</div></div>')); }, t:5800 },
+    { stage:-1, cap:['שומרים את הפורטל כמו אפליקציה','אפשר להצמיד את הפורטל למסך הבית בטלפון ולשולחן העבודה במחשב — כניסה בלחיצה אחת.'],
+      html:function(){ return bigcard('<h2>📌 שומרים את הפורטל בהישג יד</h2><div class="lead">כמו אפליקציה — בלי להוריד כלום מחנות</div>'+
+        '<div class="two">'+
+        '<div class="half"><h4>📱 בטלפון</h4>'+
+        '<div class="step-i"><span class="b">1</span> פותחים את הפורטל בדפדפן</div>'+
+        '<div class="step-i"><span class="b">2</span> תפריט הדפדפן ⋮ / כפתור השיתוף</div>'+
+        '<div class="step-i"><span class="b">3</span> "הוספה למסך הבית"</div>'+
+        '<div class="step-i"><span class="b">✓</span> אייקון הפורטל 🏫 על המסך</div></div>'+
+        '<div class="half"><h4>💻 במחשב</h4>'+
+        '<div class="step-i"><span class="b">1</span> פותחים ב-Edge / Chrome</div>'+
+        '<div class="step-i"><span class="b">2</span> אייקון התקנה ⊕ בסרגל הכתובת</div>'+
+        '<div class="step-i"><span class="b">3</span> "התקנה"</div>'+
+        '<div class="step-i"><span class="b">✓</span> קיצור 🖥️ על שולחן העבודה</div></div>'+
+        '</div>'); }, t:9000 },
+  ];
+
+  // ----- engine -----
+  var P=document.getElementById('phones'), i=0, playing=true, timer=null, barTimer=null, t0=0, dots=document.getElementById('dots');
+  scenes.forEach(function(_,k){ var b=document.createElement('b'); b.onclick=function(){go(k);}; dots.appendChild(b); });
+  function renderStrip(stage){ document.getElementById('strip').innerHTML=STAGES.map(function(s,k){
+    var cl=stage>k?'done':stage===k?'cur':''; return '<span class="s '+cl+'">'+(stage>k?'✓ ':stage===k?'⏳ ':'')+s+'</span>'; }).join(''); }
+  function render(){ P.innerHTML=scenes[i].html();
+    document.getElementById('cap').innerHTML='<span class="step">שלב '+(i+1)+' מתוך '+scenes.length+'</span><h2>'+scenes[i].cap[0]+'</h2><span>'+scenes[i].cap[1]+'</span>';
+    renderStrip(scenes[i].stage);
+    Array.prototype.forEach.call(dots.children,function(b,k){ b.className=k===i?'on':''; });
+    document.getElementById('cnt').textContent='שלב '+(i+1)+'/'+scenes.length;
+    if(scenes[i].anim) try{ scenes[i].anim(); }catch(e){}
+    startBar(scenes[i].t); }
+  function startBar(dur){ clearInterval(barTimer); clearTimeout(timer); t0=Date.now(); var bar=document.getElementById('bar');
+    barTimer=setInterval(function(){ var p=Math.min(1,(Date.now()-t0)/dur); bar.style.width=(p*100)+'%'; if(p>=1) clearInterval(barTimer); },40);
+    if(playing) timer=setTimeout(next,dur); }
+  function go(k){ i=(k+scenes.length)%scenes.length; render(); }
+  function next(){ go(i+1); } function prev(){ go(i-1); }
+  function toggle(){ ensureAudio(); playing=!playing; document.getElementById('playBtn').textContent=playing?'⏸':'▶';
+    if(playing){ var left=Math.max(800,scenes[i].t-(Date.now()-t0)); clearTimeout(timer); timer=setTimeout(next,left); } else clearTimeout(timer); }
+  document.getElementById('phones').addEventListener('click',function(){ ensureAudio(); next(); });
+
+  // ----- music -----
+  var started=false, usingSong=false, actx=null, master=null, musicOn=true, chordTimer=null, bellTimer=null, padFilter=null, ci=0;
+  var PADS=[[196.00,261.63,329.63],[220.00,261.63,329.63],[174.61,261.63,349.23],[196.00,293.66,392.00]], BELLS=[523.25,587.33,659.25,783.99,880.00];
+  function ensureAudio(){ if(started) return; started=true; var song=document.getElementById('song');
+    try{ var p=song.play(); if(p&&p.then){ p.then(function(){ usingSong=true; }).catch(function(){ startAmbient(); }); } else setTimeout(function(){ song.paused?startAmbient():(usingSong=true); },300); }
+    catch(e){ startAmbient(); } song.addEventListener('error',function(){ if(!usingSong) startAmbient(); }); }
+  function startAmbient(){ if(actx) return; try{ actx=new(window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
+    master=actx.createGain(); master.gain.value=0; master.connect(actx.destination); master.gain.linearRampToValueAtTime(musicOn?0.10:0, actx.currentTime+3);
+    padFilter=actx.createBiquadFilter(); padFilter.type='lowpass'; padFilter.frequency.value=1150; padFilter.Q.value=0.5; padFilter.connect(master);
+    playChord(); chordTimer=setInterval(playChord,4700); bellTimer=setInterval(playBell,1200); }
+  function playChord(){ if(!actx) return; var f=PADS[ci%PADS.length]; ci++;
+    f.forEach(function(fr){ var o=actx.createOscillator(), g=actx.createGain(); o.type='sine'; o.frequency.value=fr; o.connect(g); g.connect(padFilter);
+      var t=actx.currentTime; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.15,t+1.7); g.gain.linearRampToValueAtTime(0.0001,t+4.9); o.start(t); o.stop(t+5.1); }); }
+  function playBell(){ if(!actx||!musicOn) return; if(Math.random()<0.45) return; var fr=BELLS[Math.floor(Math.random()*BELLS.length)];
+    var o=actx.createOscillator(), g=actx.createGain(); o.type='triangle'; o.frequency.value=fr; o.connect(g); g.connect(master);
+    var t=actx.currentTime; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.045,t+0.02); g.gain.exponentialRampToValueAtTime(0.0004,t+1.5); o.start(t); o.stop(t+1.6); }
+  function toggleMute(){ musicOn=!musicOn; document.getElementById('muteBtn').textContent=musicOn?'🔊':'🔇'; var song=document.getElementById('song'); if(usingSong&&song) song.muted=!musicOn;
+    if(master) master.gain.linearRampToValueAtTime(musicOn?0.10:0, actx.currentTime+0.4); if(musicOn&&!usingSong) startAmbient(); }
+  render();
+</script>
+</body></html>
